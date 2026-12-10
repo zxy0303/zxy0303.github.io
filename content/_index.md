@@ -26,7 +26,7 @@ sections:
       title: Research Interests
       subtitle: ''
       text: |-
-        I am interested in two areas: **interdisciplinary research connecting computer science and medicine**, and **applications of large language models**. I am still exploring where to focus my research and welcome challenging, meaningful problems in and beyond these areas.
+        I am currently working on **social bots**. I am also interested in two broader areas: **interdisciplinary research connecting computer science and medicine**, and **applications of large language models**. I am still exploring my long-term research focus and welcome challenging, meaningful problems.
     design:
       columns: '1'
 
