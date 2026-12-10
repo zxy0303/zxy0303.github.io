@@ -2,13 +2,14 @@
 {{ $year := $item.Date.Format "2006" }}
 {{ $pub := partial "functions/resolve_publication.html" $item }}
 {{ $zh := eq $item.Language.Lang "zh" }}
+{{ $accepted := eq $item.Params.publication_status "accepted" }}
 
 <article class="pub-list-item view-citation" style="border-left: 3px solid #3b82f6; padding: .2rem 0 .3rem 1rem; margin-bottom: 2rem">
   <div style="font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .65; margin-bottom: .5rem">
-    {{ $year }} · {{ if eq (index $item.Params.publication_types 0) "paper-conference" }}{{ if $zh }}会议论文{{ else }}Conference paper{{ end }}{{ else }}{{ if $zh }}期刊论文{{ else }}Journal article{{ end }}{{ end }}
+    {{ $year }} · {{ if $accepted }}{{ if $zh }}已接收，待发表{{ else }}Accepted for publication{{ end }}{{ else if eq (index $item.Params.publication_types 0) "paper-conference" }}{{ if $zh }}会议论文{{ else }}Conference paper{{ end }}{{ else }}{{ if $zh }}期刊论文{{ else }}Journal article{{ end }}{{ end }}
   </div>
   <h3 style="font-size: 1.15rem; line-height: 1.4; font-weight: 600; margin: 0 0 .55rem">
-    <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+    {{ if $accepted }}{{ $item.Title }}{{ else }}<a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>{{ end }}
   </h3>
   <p style="font-size: .9rem; line-height: 1.5; margin: 0 0 .3rem; opacity: .8">
     {{ range $i, $author := $item.Params.authors }}{{ if $i }}{{ if $zh }}{{ if ne $author "et al." }}、{{ end }}{{ else }}, {{ end }}{{ end }}{{ if eq $author "me" }}<strong>{{ if $zh }}赵鑫源{{ else }}Xinyuan Zhao{{ end }}</strong>{{ else if and $zh (eq $author "et al.") }}等{{ else }}{{ $author }}{{ end }}{{ end }}
